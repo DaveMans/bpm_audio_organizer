@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPM Audio Organizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎵 BPM Audio Organizer</h1>
+      <p class="subtitle">Analyze, classify, and organize your electronic music collection</p>
+    </header>
+
+    <main>
+      <!-- Genre Reference -->
+      <section class="genre-reference">
+        <h2>Genre Classification Guide</h2>
+        <div id="genreList" class="genre-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- File Selection -->
+      <section class="file-selection">
+        <h2>Select Audio Files</h2>
+
+        <div class="input-group">
+          <label for="folderInput" class="folder-label">
+            📁 Select Folder
+            <input
+              type="file"
+              id="folderInput"
+              webkitdirectory
+              directory
+              multiple
+              accept="audio/*"
+            >
+          </label>
+          <p class="help-text">
+            Choose a folder containing audio files (MP3, WAV, FLAC, etc.)
+          </p>
+        </div>
+
+        <div class="selected-info" id="selectedInfo" style="display: none;">
+          <p><strong>Selected folder:</strong> <span id="folderPath"></span></p>
+          <p><strong>Audio files found:</strong> <span id="fileCount">0</span></p>
+        </div>
+
+        <div class="options">
+          <label class="option-item">
+            <input type="radio" name="operation" value="copy" checked>
+            <span>Copy files (safer, keeps originals)</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="operation" value="move">
+            <span>Move files (reorganizes in place)</span>
+          </label>
+        </div>
+
+        <button id="processBtn" class="btn btn-primary" disabled>
+          Analyze & Organize Files
+        </button>
+      </section>
+
+      <!-- Progress -->
+      <section class="progress-section" id="progressSection" style="display: none;">
+        <h2>Processing</h2>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p class="progress-text" id="progressText">
+          Processing: <span id="currentFile">0</span> / <span id="totalFiles">0</span>
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="results-header">
+          <h2>Results</h2>
+          <button id="clearBtn" class="btn btn-secondary">Clear Results</button>
+        </div>
+
+        <div class="summary" id="summary">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="results-table-container">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>File Name</th>
+                <th>BPM</th>
+                <th>Confidence</th>
+                <th>Genre</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Supported formats: MP3, WAV, FLAC, M4A, AAC, OGG, AIF, AIFF</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
